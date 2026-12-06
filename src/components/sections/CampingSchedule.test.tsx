@@ -117,7 +117,18 @@ describe('CampingSchedule', () => {
       isError: false,
     });
     render(<CampingSchedule isAdmin={false} />);
+    expect(screen.getByText('No past trips to show yet.')).toBeInTheDocument();
+  });
+
+  it('should show admin empty state and request admin trips', () => {
+    mockUseCampingTrips.mockReturnValue({
+      data: [],
+      isLoading: false,
+      isError: false,
+    });
+    render(<CampingSchedule isAdmin={true} />);
     expect(screen.getByText('No trips scheduled yet.')).toBeInTheDocument();
+    expect(mockUseCampingTrips).toHaveBeenCalledWith(true);
   });
 
   it('should call delete mutation when delete button clicked', () => {

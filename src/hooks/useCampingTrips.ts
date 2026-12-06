@@ -2,9 +2,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { fetchTrips, createTrip, updateTrip, deleteTrip } from '../services/trips';
 import type { CampingTripInsert, CampingTripUpdate } from '../services/trips';
 
-export function useCampingTrips() {
+// Supabase RLS returns only past trips to the public and every trip to the admin, so the
+// cache is keyed by admin state: signing in refetches instead of showing the public list.
+export function useCampingTrips(isAdmin = false) {
   return useQuery({
-    queryKey: ['camping-trips'],
+    queryKey: ['camping-trips', isAdmin],
     queryFn: fetchTrips,
     staleTime: 1000 * 60 * 5,
   });
