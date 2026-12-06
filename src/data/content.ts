@@ -19,6 +19,19 @@ export const terminalLines: TerminalLine[] = [
   { command: 'cat status.txt', output: 'Building great software in Denver, CO' },
 ];
 
+export const aboutBio = {
+  greeting: "Hey, I'm Devin.",
+  paragraphs: [
+    "I'm a Senior Software Engineer at AbsenceSoft, where I've spent six years building the C#, .NET and Angular software employers use to manage employee leave and keep up with changing leave laws.",
+    "I'm drawn to the parts of a system you only notice when they break: well-designed APIs and good monitoring. I've built the DataDog dashboards and monitors our team uses to validate releases, and run sessions teaching other engineers to use them. I also like helping people ramp up: I onboarded five engineers onto our integration team, and mentored interns at Billtrust, where I started my career.",
+    "I have a B.S. in Computer Science and an M.S. in Software Engineering from Regis University, and I once spent a season running the video replay system for Major League Soccer matches in Denver. These days you'll usually find me camping somewhere in Colorado.",
+  ],
+  photo: {
+    src: '/assets/ProfilePic.jpg',
+    alt: 'Devin Wagner smiling, kneeling in a grassy Colorado field',
+  },
+};
+
 export const skills = [
   { name: 'C#' },
   { name: '.NET' },
