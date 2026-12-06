@@ -133,9 +133,6 @@ export function SkillsSection() {
               <h3 className="font-mono text-[var(--color-text-primary)] font-medium">
                 {skill.name}
               </h3>
-              <span className="font-mono text-xs text-[var(--color-text-muted)] mt-2 block">
-                {skill.category}
-              </span>
             </div>
           ))}
         </div>

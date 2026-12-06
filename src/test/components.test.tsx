@@ -111,12 +111,12 @@ describe('Component Smoke Tests', () => {
       expect(screen.getByText('AWS')).toBeInTheDocument();
     });
 
-    it('should display skill categories', () => {
+    it('should not display skill category labels', () => {
       render(<SkillsSection />, { wrapper: TestWrapper });
 
-      expect(screen.getAllByText('backend').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('frontend').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('cloud').length).toBeGreaterThan(0);
+      expect(screen.queryByText('backend')).not.toBeInTheDocument();
+      expect(screen.queryByText('frontend')).not.toBeInTheDocument();
+      expect(screen.queryByText('cloud')).not.toBeInTheDocument();
     });
 
     it('should apply hidden styles when not visible', () => {
