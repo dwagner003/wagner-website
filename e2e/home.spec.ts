@@ -53,9 +53,9 @@ test.describe('Home Page', () => {
     await expect(
       page.getByRole('heading', { name: 'Software Engineer', exact: true })
     ).toBeVisible();
-    await expect(page.getByText('Integration Engineer')).toBeVisible();
-    await expect(page.getByText('Associate Software Developer')).toBeVisible();
-    await expect(page.getByText('Billtrust')).toBeVisible();
+    await expect(experienceSection.getByText('Integration Engineer')).toBeVisible();
+    await expect(experienceSection.getByText('Associate Software Developer')).toBeVisible();
+    await expect(experienceSection.getByText('Billtrust')).toBeVisible();
   });
 
   test('should not display bullet points for Senior Software Engineer', async ({ page }) => {
