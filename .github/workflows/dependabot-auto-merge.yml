@@ -1,0 +1,28 @@
+name: Dependabot auto-merge
+
+# pull_request_target gives GITHUB_TOKEN write access, which enabling auto-merge needs
+# (Dependabot's own pull_request runs are read-only). This job never checks out or runs
+# the PR's code: it only reads Dependabot's metadata and calls the GitHub API.
+on: pull_request_target
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    runs-on: ubuntu-24.04
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'dwagner003/wagner-website'
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      # Patch and minor updates merge on their own once the required CI check passes.
+      # Major updates (e.g. TypeScript 5 -> 6) are left for a human to review.
+      - name: Enable auto-merge for patch and minor updates
+        if: steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
