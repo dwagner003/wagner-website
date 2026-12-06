@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
+import { isAdminRequest } from '../_lib/auth.js';
 
 const supabase = createClient(
   process.env.VITE_SUPABASE_URL!,
@@ -10,14 +11,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const { id } = req.query;
   if (typeof id !== 'string') return res.status(400).json({ error: 'Invalid ID' });
 
-  const token = req.headers.authorization?.replace('Bearer ', '');
-  if (!token) return res.status(401).json({ error: 'Unauthorized' });
-
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser(token);
-  if (authError || !user) return res.status(401).json({ error: 'Unauthorized' });
+  if (!(await isAdminRequest(req, supabase))) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
 
   if (req.method === 'PUT') {
     const { data, error } = await supabase

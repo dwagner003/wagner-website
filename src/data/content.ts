@@ -28,13 +28,13 @@ export const aboutBio = {
 };
 
 export const skills = [
-  { name: 'C#', category: 'backend' as const },
-  { name: '.NET', category: 'backend' as const },
-  { name: 'Angular', category: 'frontend' as const },
-  { name: 'React', category: 'frontend' as const },
-  { name: 'MongoDB', category: 'backend' as const },
-  { name: 'AWS', category: 'cloud' as const },
-  { name: 'TypeScript', category: 'frontend' as const },
+  { name: 'C#' },
+  { name: '.NET' },
+  { name: 'Angular' },
+  { name: 'React' },
+  { name: 'MongoDB' },
+  { name: 'AWS' },
+  { name: 'TypeScript' },
 ];
 
 export const experiences: Experience[] = [

@@ -100,7 +100,7 @@ const skillIcons: Record<string, React.ReactNode> = {
 };
 
 export function SkillsSection() {
-  const { ref, isVisible } = useIntersectionObserver(0.2);
+  const { ref, isVisible } = useIntersectionObserver();
 
   return (
     <section id="skills" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6" ref={ref}>
@@ -133,9 +133,6 @@ export function SkillsSection() {
               <h3 className="font-mono text-[var(--color-text-primary)] font-medium">
                 {skill.name}
               </h3>
-              <span className="font-mono text-xs text-[var(--color-text-muted)] mt-2 block">
-                {skill.category}
-              </span>
             </div>
           ))}
         </div>
