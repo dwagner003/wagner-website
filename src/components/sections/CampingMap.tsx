@@ -5,7 +5,7 @@ import type { CampingTrip } from '../../services/trips';
 import { formatDateRange } from '../../utils/formatDateRange';
 import { useEffect } from 'react';
 
-const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 

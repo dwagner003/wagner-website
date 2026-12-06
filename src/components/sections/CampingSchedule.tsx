@@ -28,8 +28,8 @@ interface CampingScheduleProps {
 }
 
 export function CampingSchedule({ isAdmin }: CampingScheduleProps) {
-  const { ref, isVisible } = useIntersectionObserver(0.1);
-  const { data: trips, isLoading, isError } = useCampingTrips();
+  const { ref, isVisible } = useIntersectionObserver();
+  const { data: trips, isLoading, isError } = useCampingTrips(isAdmin);
   const deleteMutation = useDeleteTrip();
   const updateMutation = useUpdateTrip();
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -85,7 +85,7 @@ export function CampingSchedule({ isAdmin }: CampingScheduleProps) {
 
       {!isLoading && !isError && trips?.length === 0 && (
         <p className="font-mono text-sm text-[var(--color-text-muted)] text-center">
-          No trips scheduled yet.
+          {isAdmin ? 'No trips scheduled yet.' : 'No past trips to show yet.'}
         </p>
       )}
 

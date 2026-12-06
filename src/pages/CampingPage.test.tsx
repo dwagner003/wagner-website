@@ -38,6 +38,6 @@ describe('CampingPage', () => {
   it('should show empty state when no trips', async () => {
     const CampingPage = (await import('./CampingPage')).default;
     render(<CampingPage />);
-    expect(screen.getByText(/no trips scheduled/i)).toBeInTheDocument();
+    expect(screen.getByText(/no past trips to show/i)).toBeInTheDocument();
   });
 });
