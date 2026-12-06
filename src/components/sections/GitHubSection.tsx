@@ -27,7 +27,7 @@ function RepoSkeleton() {
 }
 
 export function GitHubSection() {
-  const { ref, isVisible } = useIntersectionObserver(0.2);
+  const { ref, isVisible } = useIntersectionObserver();
   const { data: stats, isLoading: statsLoading, isError: statsError } = useGitHubStats();
   const { data: repos, isLoading: reposLoading, isError: reposError } = useGitHubRepos();
 

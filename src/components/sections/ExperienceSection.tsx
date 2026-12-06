@@ -3,7 +3,7 @@ import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
 import { experiences } from '../../data/content';
 
 export function ExperienceSection() {
-  const { ref, isVisible } = useIntersectionObserver(0.1);
+  const { ref, isVisible } = useIntersectionObserver();
 
   return (
     <section
@@ -41,7 +41,7 @@ export function ExperienceSection() {
                     : `opacity-0 ${index % 2 === 0 ? '-translate-x-8' : 'translate-x-8'}`
                 }
               `}
-              style={{ transitionDelay: `${index * 200}ms` }}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* Timeline dot */}
               <div

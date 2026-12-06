@@ -41,13 +41,37 @@ describe('useIntersectionObserver', () => {
   it('should create an IntersectionObserver with the given threshold', () => {
     renderHook(() => useIntersectionObserver(0.5));
 
-    expect(constructorSpy).toHaveBeenCalledWith(expect.any(Function), { threshold: 0.5 });
+    expect(constructorSpy).toHaveBeenCalledWith(expect.any(Function), {
+      threshold: 0.5,
+      rootMargin: '0px 0px 200px 0px',
+    });
   });
 
-  it('should use default threshold of 0.1', () => {
+  it('should default to threshold 0 and reveal 200px before the element enters view', () => {
     renderHook(() => useIntersectionObserver());
 
-    expect(constructorSpy).toHaveBeenCalledWith(expect.any(Function), { threshold: 0.1 });
+    expect(constructorSpy).toHaveBeenCalledWith(expect.any(Function), {
+      threshold: 0,
+      rootMargin: '0px 0px 200px 0px',
+    });
+  });
+
+  it('should accept a custom rootMargin', () => {
+    renderHook(() => useIntersectionObserver(0.2, '0px'));
+
+    expect(constructorSpy).toHaveBeenCalledWith(expect.any(Function), {
+      threshold: 0.2,
+      rootMargin: '0px',
+    });
+  });
+
+  it('should be visible immediately when IntersectionObserver is unavailable', () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+
+    const { result } = renderHook(() => useIntersectionObserver());
+
+    expect(result.current.isVisible).toBe(true);
+    expect(constructorSpy).not.toHaveBeenCalled();
   });
 
   it('should disconnect observer on unmount', () => {

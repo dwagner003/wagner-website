@@ -112,7 +112,7 @@ test.describe('Camping Page - Empty State', () => {
       });
     });
     await page.goto('/camping');
-    await expect(page.getByText(/no trips scheduled/i)).toBeVisible();
+    await expect(page.getByText(/no past trips to show/i)).toBeVisible();
   });
 });
 
