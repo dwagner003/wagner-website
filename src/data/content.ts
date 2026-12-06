@@ -14,7 +14,7 @@ export interface Experience {
 
 export const terminalLines: TerminalLine[] = [
   { command: 'whoami', output: 'Devin Wagner' },
-  { command: 'cat role.txt', output: 'Full Stack Software Engineer' },
+  { command: 'cat role.txt', output: 'Senior Software Engineer' },
   { command: 'ls skills/', output: 'C#  .NET  Angular  React  MongoDB  AWS' },
   { command: 'cat status.txt', output: 'Building great software in Denver, CO' },
 ];
@@ -55,11 +55,11 @@ export const experiences: Experience[] = [
     company: 'AbsenceSoft',
     period: 'Mar 2021 - Jun 2024',
     highlights: [
-      "Contribute to the full SDLC to ensure AbsenceSoft meets legislative compliance standards, bolstering the company's reputation for regulatory adherence",
-      'Demonstrate leadership by mastering DataDog and Sumo, constructing dashboards and monitors, and presenting findings at engineering team sessions, fostering knowledge sharing and development',
-      'Play a pivotal role in designing and developing new APIs using the ONION architecture, ensuring alignment with organizational goals and best practices',
-      'Spearhead documentation of technical support processes and streamline DataDog dashboards, enhancing efficiency in release validations and showcasing a commitment to operational excellence',
-      'Refactor existing functionality in Angular, C#, JavaScript, and Razor to prioritize scalability and sustainability delivering high-quality code within designated timelines for long-term project success',
+      "Contributed across the full SDLC to keep AbsenceSoft compliant with changing leave legislation, strengthening the company's reputation for regulatory adherence",
+      'Built dashboards and monitors in DataDog and Sumo, and presented findings at engineering team sessions to spread monitoring know-how across the team',
+      'Played a key role in designing and developing new APIs using the onion architecture, in line with organizational goals and best practices',
+      'Led documentation of technical support processes and streamlined DataDog dashboards, making release validations faster and more reliable',
+      'Refactored existing Angular, C#, JavaScript, and Razor code for scalability and maintainability, delivering high-quality work on schedule',
     ],
     tech: ['C#', '.NET', 'Angular', 'JavaScript', 'Razor', 'DataDog', 'Sumo'],
   },

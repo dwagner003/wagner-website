@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function NotFoundPage() {
+  useDocumentTitle('Page Not Found | Devin Wagner');
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="text-center">

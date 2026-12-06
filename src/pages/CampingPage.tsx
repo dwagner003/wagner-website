@@ -2,8 +2,10 @@ import { CampingSchedule } from '../components/sections/CampingSchedule';
 import { CampingAdminBar } from '../components/sections/CampingAdminBar';
 import { Footer } from '../components/sections';
 import { useAuth } from '../hooks/useAuth';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function CampingPage() {
+  useDocumentTitle('Camping Trips | Devin Wagner');
   const { user, loading, isAdmin, signIn, signOut } = useAuth();
 
   return (
