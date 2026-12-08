@@ -16,7 +16,9 @@ test.describe('Home Page', () => {
   test('should show terminal typing animation', async ({ page }) => {
     // Wait for typing animation to start showing content
     await expect(page.locator('#hero').getByText('Devin Wagner')).toBeVisible({ timeout: 10000 });
-    await expect(page.getByText('Full Stack Software Engineer')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('#hero').getByText(/^>\s*Senior Software Engineer$/)).toBeVisible({
+      timeout: 10000,
+    });
   });
 
   test('should display skills section with technologies', async ({ page }) => {

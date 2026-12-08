@@ -18,9 +18,8 @@ export default defineConfig({
           if (id.includes('node_modules/@tanstack/react-query')) {
             return 'query';
           }
-          if (id.includes('node_modules/leaflet') || id.includes('node_modules/react-leaflet')) {
-            return 'leaflet';
-          }
+          // Leaflet is left to the bundler so it stays in the lazily loaded camping chunk
+          // instead of being preloaded on every page.
         },
       },
     },

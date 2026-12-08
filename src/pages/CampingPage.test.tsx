@@ -23,6 +23,12 @@ vi.mock('../hooks/useCampingTrips', () => ({
 }));
 
 describe('CampingPage', () => {
+  it('should set the browser tab title', async () => {
+    const CampingPage = (await import('./CampingPage')).default;
+    render(<CampingPage />);
+    expect(document.title).toBe('Camping Trips | Devin Wagner');
+  });
+
   it('should render the camping schedule heading', async () => {
     const CampingPage = (await import('./CampingPage')).default;
     render(<CampingPage />);

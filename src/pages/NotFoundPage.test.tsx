@@ -28,4 +28,9 @@ describe('NotFoundPage', () => {
     const homeLink = screen.getByText('cd ~');
     expect(homeLink).toHaveAttribute('href', '/');
   });
+
+  it('should set the browser tab title', () => {
+    renderPage();
+    expect(document.title).toBe('Page Not Found | Devin Wagner');
+  });
 });

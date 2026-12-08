@@ -9,6 +9,10 @@ vi.mock('../pages/HomePage', () => ({
   default: () => <div data-testid="home-page">HomePage</div>,
 }));
 
+vi.mock('../pages/CampingPage', () => ({
+  default: () => <div data-testid="camping-page">CampingPage</div>,
+}));
+
 vi.mock('../pages/NotFoundPage', () => ({
   default: () => <div data-testid="not-found-page">404</div>,
 }));
@@ -40,5 +44,10 @@ describe('AppRoutes', () => {
   it('should show 404 page for unknown paths', () => {
     renderWithRoute('/unknown-page');
     expect(screen.getByTestId('not-found-page')).toBeInTheDocument();
+  });
+
+  it('should lazy-load CampingPage on "/camping" route', async () => {
+    renderWithRoute('/camping');
+    expect(await screen.findByTestId('camping-page')).toBeInTheDocument();
   });
 });
