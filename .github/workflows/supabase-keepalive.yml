@@ -27,8 +27,20 @@ jobs:
             echo "::error::Add the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY repository secrets (Settings > Secrets and variables > Actions)."
             exit 1
           fi
-          curl -fsS --retry 3 --retry-delay 10 \
-            "${SUPABASE_URL%/}/rest/v1/camping_trips?select=id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            -o /dev/null -w "Supabase responded with HTTP %{http_code}\n"
+          # Accept the Project URL with or without stray spaces, a trailing slash or /rest/v1.
+          key=$(printf '%s' "$SUPABASE_ANON_KEY" | tr -d '[:space:]')
+          base=$(printf '%s' "$SUPABASE_URL" | tr -d '[:space:]')
+          base="${base%/}"
+          base="${base%/rest/v1}"
+          base="${base%/}"
+          status=$(curl -sS --retry 3 --retry-delay 10 -o response.json -w "%{http_code}" \
+            "$base/rest/v1/camping_trips?select=id&limit=1" \
+            -H "apikey: $key" \
+            -H "Authorization: Bearer $key")
+          echo "Supabase responded with HTTP $status"
+          if [ "$status" != "200" ]; then
+            echo "Response body:"
+            cat response.json
+            echo
+            exit 1
+          fi
