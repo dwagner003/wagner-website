@@ -11,6 +11,22 @@ updates:
       - 'dependencies'
     commit-message:
       prefix: 'chore(deps):'
+    # Packages that must move in lockstep, so Dependabot opens one PR per group
+    # instead of separate PRs that fail CI on their own.
+    groups:
+      react:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
+          - '@types/react-dom'
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+      commitlint:
+        patterns:
+          - '@commitlint/*'
 
   # Check for GitHub Actions updates
   - package-ecosystem: 'github-actions'
