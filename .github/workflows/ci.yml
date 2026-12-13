@@ -62,25 +62,7 @@ jobs:
         run: npm run build
 
       - name: Check bundle size
-        run: |
-          JS_SIZE=$(du -sk dist/assets/*.js | awk '{sum+=$1} END {print sum}')
-          CSS_SIZE=$(du -sk dist/assets/*.css | awk '{sum+=$1} END {print sum}')
-          TOTAL_SIZE=$((JS_SIZE + CSS_SIZE))
-
-          echo "## Bundle Size Report" >> $GITHUB_STEP_SUMMARY
-          echo "| Asset | Size |" >> $GITHUB_STEP_SUMMARY
-          echo "|-------|------|" >> $GITHUB_STEP_SUMMARY
-          echo "| JavaScript | ${JS_SIZE}KB |" >> $GITHUB_STEP_SUMMARY
-          echo "| CSS | ${CSS_SIZE}KB |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Total** | **${TOTAL_SIZE}KB** |" >> $GITHUB_STEP_SUMMARY
-
-          # Fail if JS bundle exceeds 700KB (includes Supabase SDK + Leaflet map)
-          if [ "$JS_SIZE" -gt 700 ]; then
-            echo "::error::JavaScript bundle size (${JS_SIZE}KB) exceeds 700KB limit!"
-            exit 1
-          fi
-
-          echo "✅ Bundle size check passed (${TOTAL_SIZE}KB total)"
+        run: npm run check:bundle
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7
