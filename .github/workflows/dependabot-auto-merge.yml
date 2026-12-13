@@ -1,9 +1,10 @@
 name: Dependabot auto-merge
 
-# pull_request_target gives GITHUB_TOKEN write access, which enabling auto-merge needs
-# (Dependabot's own pull_request runs are read-only). This job never checks out or runs
-# the PR's code: it only reads Dependabot's metadata and calls the GitHub API.
-on: pull_request_target
+# GitHub blocks pull_request_target on public repositories by default, so this runs on
+# pull_request. Dependabot's pull_request runs get a read-only GITHUB_TOKEN unless the
+# workflow asks for more, which the permissions block below does. This job never checks
+# out or runs the PR's code: it only reads Dependabot's metadata and calls the GitHub API.
+on: pull_request
 
 permissions:
   contents: write
