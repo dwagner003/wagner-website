@@ -47,7 +47,7 @@ Personal portfolio website with a cyberpunk/terminal aesthetic. React SPA built 
 - **Unit tests:** Vitest with jsdom environment and Testing Library. Setup in `src/test/setup.ts` mocks IntersectionObserver and matchMedia.
 - **E2E tests:** Playwright in `e2e/` directory. Two projects: desktop Chromium and mobile (iPhone 12).
 - **Coverage thresholds:** 80% per-file minimum for statements, branches, functions, and lines.
-- **CI bundle size limit:** JS assets must be under 700KB (includes Leaflet map chunk).
+- **Bundle size limits:** `npm run check:bundle` (after a build) fails if the JS the homepage loads up front exceeds 400KB, or all JS including lazy chunks (Leaflet map, Supabase) exceeds 900KB. Runs in CI and the pre-commit hook.
 
 ## Code Quality
 
