@@ -37,11 +37,10 @@ fi
 # Bundle size check
 echo "📦 Checking bundle size..."
 npm run build -- --logLevel silent 2>&1
-JS_SIZE=$(du -sk dist/assets/*.js | awk '{sum+=$1} END {print sum}')
-if [ "$JS_SIZE" -gt 700 ]; then
-  echo "❌ JS bundle size (${JS_SIZE}KB) exceeds 700KB limit"
+npm run --silent check:bundle
+if [ $? -ne 0 ]; then
+  echo "❌ Bundle size check failed"
   exit 1
 fi
-echo "   JS bundle: ${JS_SIZE}KB (limit: 700KB)"
 
 echo "✅ All checks passed!"
